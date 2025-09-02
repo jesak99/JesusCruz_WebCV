@@ -4,8 +4,14 @@
 
     <div class="projects-container grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
       <!-- Proyecto -->
-      <div *ngFor="let project of projects" class="bg-white dark:bg-[var(--sand-dark)] rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition">
-        <img [src]="project.image" alt="Proyecto 1" class="w-full h-48 object-cover"/>
+      <div *ngFor="let project of projects" class="bg-white dark:bg-[var(--sand-dark)] rounded-lg shadow-lg overflow-hidden hover:shadow-xl transform transition duration-300 hover:scale-105">
+        <img 
+          [src]="project.image" 
+          alt="{{project.title}}" 
+          sizes="(max-width: 768px) 500px, 1000px"
+          class="w-full h-48 object-cover" 
+          loading="lazy"
+        />
         <div class="p-6">
           <h3 class="text-xl font-semibold text-[var(--terracotta-dark)] dark:text-[var(--terracotta-light)] mb-2">
             {{ project.title }}
