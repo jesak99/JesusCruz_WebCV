@@ -11,9 +11,9 @@ import { TranslateService } from '@ngx-translate/core';
   standalone: true,
   imports: [AnimateOnScrollDirective, CommonModule, FadeTranslateDirective],
   templateUrl: './projects.component.html',
-  styleUrl: './projects.component.scss'
+  styleUrl: './projects.component.scss',
 })
-export class ProjectsComponent implements OnDestroy{
+export class ProjectsComponent implements OnDestroy {
   projects: any[] = [];
   private sub!: Subscription;
 
@@ -36,7 +36,9 @@ export class ProjectsComponent implements OnDestroy{
   }
 
   private fadeOutIn() {
-    const container = this.el.nativeElement.querySelector('.projects-container');
+    const container = this.el.nativeElement.querySelector(
+      '.projects-container'
+    );
 
     // Fade out
     this.renderer.setStyle(container, 'transition', 'opacity 0.3s ease-in-out');
@@ -57,4 +59,15 @@ export class ProjectsComponent implements OnDestroy{
   ngOnDestroy() {
     if (this.sub) this.sub.unsubscribe();
   }
+
+  // define offsets solo para pantallas md+
+getOffsetStyle(index: number) {
+  const offsets = [ -50, 150, -30, 100 ]; // patrón escalera en px
+  // Media query para solo md+ (>=768px)
+  if (window.innerWidth >= 768) {
+    return { 'margin-top.px': offsets[index % offsets.length] };
+  }
+  return {}; // móviles = sin offset
+}
+
 }

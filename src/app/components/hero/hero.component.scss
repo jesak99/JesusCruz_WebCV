@@ -1,9 +1,22 @@
-:host {
-  display: block;
-  animation: fadeIn 0.8s ease-in-out;
+.franja {
+  stroke: black;
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+.franja.rosa {
+  fill: pink;
+}
+
+.franja.amarilla {
+  fill: gold;
+}
+
+.franja.naranja {
+  fill: orange;
+}
+
+.franja.roja {
+  fill: orangered;
 }

@@ -39,10 +39,11 @@ export class HeaderComponent implements AfterViewInit {
   }
 
   ngAfterViewInit() {
+    /*
     const options = {
-      root: null, // viewport
-      rootMargin: '-50px 0px 0px 0px', // para compensar el header fijo
-      threshold: 0.8, // 80% visible para activarlo
+      root: null,
+      rootMargin: '-50px 0px 0px 0px',
+      threshold: 0.8, 
     };
 
     const observer = new IntersectionObserver((entries) => {
@@ -56,7 +57,7 @@ export class HeaderComponent implements AfterViewInit {
     this.sectionIds.forEach((id) => {
       const section = document.getElementById(id);
       if (section) observer.observe(section);
-    });
+    });*/
   }
 
   @HostListener('window:scroll', [])

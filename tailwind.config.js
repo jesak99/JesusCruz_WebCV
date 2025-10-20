@@ -28,6 +28,10 @@ module.exports = {
           600: '#C0392B',
           700: "#A82828"
         }
+      },
+      fontFamily: {
+        jua: ['Jua', 'sans-serif'],
+        fredoka: ['Fredoka', 'sans-serif']
       }
     },
   },

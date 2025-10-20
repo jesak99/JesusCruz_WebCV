@@ -1,15 +1,29 @@
-<header class="fixed w-full z-50 transition-colors duration-300"
+<header
+  class="fixed w-full z-50 transition-colors duration-300 border-b-2 border-transparent"
   [ngClass]="{
-    'bg-transparent backdrop-blur-md': !isScrolled,
-    'bg-[var(--sand-dark)] dark:bg-[var(--sand-light)] backdrop-blur-md shadow-md':
+    'bg-transparent backdrop-blur-md border-transparent': !isScrolled,
+    'bg-[var(--sand-dark)] dark:bg-[var(--sand-light)] backdrop-blur-md border-black dark:border-white':
       isScrolled
-  }">
-
-  <div class="max-w-7xl mx-auto px-4 py-3 flex md:flex-row items-center justify-between">
+  }"
+>
+  <div
+    class="max-w-7xl mx-auto px-4 py-1 flex md:flex-row items-center justify-between"
+  >
     <!-- Logo -->
     <div class="flex items-center lg:flex-1">
-      <a href="#" class="-m-1.5 p-1.5">
-        <img src="assets/images/Logo_SF.png" alt="Logo" class="h-12 w-auto" />
+      <a href="#" class="block">
+        <div class="relative inline-block w-fit h-fit group">
+          <!-- Imagen de sombra -->
+          <img src="assets/images/stickerLogoSombra.svg"
+              alt="Sticker sombra"
+              class="absolute inset-0 w-auto h-12 object-contain translate-y-1" />
+
+          <!-- Imagen base -->
+          <img src="assets/images/stickerLogo.svg"
+              alt="Sticker base"
+              class="relative w-auto h-12 object-contain translate-y-[-1px] translate-x-[-1px]
+                      transition-transform duration-300 group-hover:translate-y-1" />
+        </div>
       </a>
     </div>
 
@@ -17,134 +31,101 @@
     <nav class="hidden md:flex lg:flex-1 justify-center space-x-6 items-center">
       <a
         href="#about"
-        [class.font-bold]="activeSection === 'about'"
-        [class.text-terracota-700]="activeSection === 'about' && !isDarkMode"
-        [class.dark:text-terracota-200]="activeSection === 'about' && isDarkMode"
-        class="text-[var(--terracotta-dark)] hover:text-terracota-700 dark:hover:text-terracota-200 font-medium transition-colors"
-        fadeTranslate="HEADER.ABOUT">
+        class="relative font-medium transition-colors
+              after:content-[''] after:absolute after:left-0 after:-bottom-1 after:h-[2px] 
+              after:w-full after:scale-x-0 after:bg-current after:origin-left 
+              after:transition-transform after:duration-300 hover:after:scale-x-100"
+        fadeTranslate="HEADER.ABOUT"
+      >
       </a>
+
       <a
         href="#skills"
-        [class.font-bold]="activeSection === 'skills'"
-        [class.text-terracota-700]="activeSection === 'skills' && !isDarkMode"
-        [class.dark:text-terracota-200]="activeSection === 'skills' && isDarkMode"
-        class="text-[var(--terracotta-dark)] hover:text-terracota-700 dark:hover:text-terracota-200 font-medium transition-colors"
-        fadeTranslate="HEADER.SKILLS">
+        class="relative font-medium transition-colors
+              after:content-[''] after:absolute after:left-0 after:-bottom-1 after:h-[2px] 
+              after:w-full after:scale-x-0 after:bg-current after:origin-left 
+              after:transition-transform after:duration-300 hover:after:scale-x-100"
+        fadeTranslate="HEADER.SKILLS"
+      >
       </a>
       <a
         href="#projects"
-        [class.font-bold]="activeSection === 'projects'"
-        [class.text-terracota-700]="activeSection === 'projects' && !isDarkMode"
-        [class.dark:text-terracota-200]="activeSection === 'projects' && isDarkMode"
-        class="text-[var(--terracotta-dark)] hover:text-terracota-700 dark:hover:text-terracota-200 font-medium transition-colors"
-        fadeTranslate="HEADER.PROJECTS">
+        class="relative font-medium transition-colors
+              after:content-[''] after:absolute after:left-0 after:-bottom-1 after:h-[2px] 
+              after:w-full after:scale-x-0 after:bg-current after:origin-left 
+              after:transition-transform after:duration-300 hover:after:scale-x-100"
+        fadeTranslate="HEADER.PROJECTS"
+      >
       </a>
       <a
         href="#contact"
-        [class.font-bold]="activeSection === 'contact'"
-        [class.text-terracota-700]="activeSection === 'contact' && !isDarkMode"
-        [class.dark:text-terracota-200]="activeSection === 'contact' && isDarkMode"
-        class="text-[var(--terracotta-dark)] hover:text-terracota-700 dark:hover:text-terracota-200 font-medium transition-colors"
-        fadeTranslate="HEADER.CONTACT">
+        class="relative font-medium transition-colors
+              after:content-[''] after:absolute after:left-0 after:-bottom-1 after:h-[2px] 
+              after:w-full after:scale-x-0 after:bg-current after:origin-left 
+              after:transition-transform after:duration-300 hover:after:scale-x-100"
+        fadeTranslate="HEADER.CONTACT"
+      >
       </a>
     </nav>
 
     <!-- Selector de idioma y tema -->
-    <div class="hidden md:flex lg:flex-1 justify-end items-center space-x-2">
+    <div class="md:flex lg:flex-1 justify-end items-center space-x-2">
       <!-- Selector de idioma -->
-      <div class="relative w-40">
-        <!-- Icono de idioma -->
-        <div class="pointer-events-none absolute inset-y-0 left-3 flex items-center">
-          <svg class="h-5 w-5 text-black dark:text-gray-300" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3c5.25 0 9 3.75 9 9s-3.75 9-9 9-9-3.75-9-9 3.75-9 9-9zM3.6 9h16.8M3.6 15h16.8M12 3c2.25 2.25 3.6 5.25 3.6 9s-1.35 6.75-3.6 9c-2.25-2.25-3.6-5.25-3.6-9s1.35-6.75 3.6-9z"/>
-          </svg>
+      <div class="relative inline-block group w-fit">
+        <!-- sombra -->
+        <div
+          class="absolute inset-0 rounded-full shadow-[0_6px_0_rgba(0,0,0,0.25)] transition-opacity duration-200 group-hover:opacity-0"
+        ></div>
+
+        <!-- Contenedor para icono + select -->
+        <div
+          class="relative z-10 flex items-center rounded-full border-2 border-black bg-white dark:bg-transparent transform transition-all duration-200 group-hover:translate-y-[6px] group-hover:scale-y-[0.95]"
+        >
+          <!-- Icono -->
+          <div class="pl-3 pointer-events-none">
+            <svg
+              class="h-5 w-5 text-black dark:text-gray-300"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 3c5.25 0 9 3.75 9 9s-3.75 9-9 9-9-3.75-9-9 3.75-9 9-9zM3.6 9h16.8M3.6 15h16.8M12 3c2.25 2.25 3.6 5.25 3.6 9s-1.35 6.75-3.6 9c-2.25-2.25-3.6-5.25-3.6-9s1.35-6.75 3.6-9z"
+              />
+            </svg>
+          </div>
+
+          <!-- Select -->
+          <select
+            id="languaje-desktop"
+            [(ngModel)]="selectedLanguage"
+            (change)="changeLanguage(selectedLanguage)"
+            class="appearance-none bg-transparent pl-2 pr-4 py-2 text-sm text-black dark:text-gray-300 focus:outline-none rounded-full"
+          >
+            <option value="es">Español</option>
+            <option value="en">English</option>
+          </select>
         </div>
-        <!-- Select de idioma-->
-         <label for="languaje-desktop" class="sr-only">Idioma</label>
-        <select id="languaje-desktop"
-          [(ngModel)]="selectedLanguage"
-          (change)="changeLanguage(selectedLanguage)"
-          class="block w-full appearance-none bg-transparent border border-black dark:border-gray-600 rounded-md pl-10 pr-4 py-2 text-sm text-black dark:text-gray-300 focus:outline-none transition">
-          <option value="es">Español</option>
-          <option value="en">English</option>
-        </select>
-        <!-- Flecha personalizada -->
-        <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-black dark:text-gray-300">▼</span>
       </div>
 
       <!-- Boton de tema -->
-      <button
-        (click)="toggleTheme()"
-        class="text-xl"
-        [ngClass]="{ 'drop-shadow-md': !isDarkMode }"
-        [title]="isDarkMode ? 'Modo claro' : 'Modo oscuro'">
-        {{ isDarkMode ? "☀️" : "🌙" }}
-      </button>
-    </div>
-
-    <!-- Boton dispositivo movil -->
-    <button class="md:hidden text-2xl text-rojo-logo" (click)="toggleMenu()">
-      ☰
-    </button>
-
-    <!-- Menu movil -->
-    <div [ngClass]="{'scale-y-100 opacity-100 pointer-events-auto': mobileMenuOpen, 'scale-y-0 opacity-0 pointer-events-none': !mobileMenuOpen}"
-      class="absolute top-16 left-0 bg-[var(--sand-dark)] dark:bg-[var(--sand-light)] shadow-lg rounded p-4 w-full flex flex-col space-y-2 md:hidden z-50 transform origin-top transition-all duration-300 ease-out">
-      <a
-        href="#about"
-        [class.font-bold]="activeSection === 'about'"
-        [class.text-terracota-700]="activeSection === 'about' && !isDarkMode"
-        [class.dark:text-terracota-200]="activeSection === 'about' && isDarkMode"
-        class="text-[var(--terracotta-dark)] hover:text-terracota-700 dark:hover:text-terracota-200 font-medium transition-colors">
-        {{"HEADER.ABOUT" | translate}}
-      </a>
-      <a
-        href="#skills"
-        [class.font-bold]="activeSection === 'skills'"
-        [class.text-terracota-700]="activeSection === 'skills' && !isDarkMode"
-        [class.dark:text-terracota-200]="activeSection === 'skills' && isDarkMode"
-        class="text-[var(--terracotta-dark)] hover:text-terracota-700 dark:hover:text-terracota-200 font-medium transition-colors">
-        {{"HEADER.SKILLS" | translate}}
-      </a>
-      <a
-        href="#projects"
-        [class.font-bold]="activeSection === 'projects'"
-        [class.text-terracota-700]="activeSection === 'projects' && !isDarkMode"
-        [class.dark:text-terracota-200]="activeSection === 'projects' && isDarkMode"
-        class="text-[var(--terracotta-dark)] hover:text-terracota-700 dark:hover:text-terracota-200 font-medium transition-colors">
-        {{"HEADER.PROJECTS" | translate}}
-      </a>
-      <a
-        href="#contact"
-        [class.font-bold]="activeSection === 'contact'"
-        [class.text-terracota-700]="activeSection === 'contact' && !isDarkMode"
-        [class.dark:text-terracota-200]="activeSection === 'contact' && isDarkMode"
-        class="text-[var(--terracotta-dark)] hover:text-terracota-700 dark:hover:text-terracota-200 font-medium transition-colors">
-        {{"HEADER.CONTACT" | translate}}
-      </a>
-
-      <!-- Selector de idioma -->
-      <div class="relative inline-block">
-        <div class="pointer-events-none absolute inset-y-0 left-3 flex items-center">
-          <svg class="h-5 w-5 text-dark dark:text-gray-300" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3c5.25 0 9 3.75 9 9s-3.75 9-9 9-9-3.75-9-9 3.75-9 9-9zM3.6 9h16.8M3.6 15h16.8M12 3c2.25 2.25 3.6 5.25 3.6 9s-1.35 6.75-3.6 9c-2.25-2.25-3.6-5.25-3.6-9s1.35-6.75 3.6-9z"/>
-          </svg>
-        </div>
-        <label for="languaje-mobile" class="sr-only">Idioma</label>
-        <select id="languaje-mobile"
-          [(ngModel)]="selectedLanguage"
-          (change)="changeLanguage(selectedLanguage)"
-          class="block w-full appearance-none bg-transparent border border-black dark:border-gray-600 rounded-md pl-10 pr-4 py-2 text-sm text-black dark:text-gray-300 focus:outline-none transition">
-          <option value="es">Español</option>
-          <option value="en">English</option>
-        </select>
-        <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-black dark:text-gray-300">▼</span>
+      <div class="relative inline-block group">
+        <div
+          class="absolute inset-0 rounded-full shadow-[0px_6px_0px_rgba(0,0,0,0.25)] transition-opacity duration-200 group-hover:opacity-0"
+        ></div>
+        <button
+          class="relative z-10 w-10 h-10 bg-terracota-500 text-xl rounded-full border-2 border-black inline-block transform transition-all duration-200 group-hover:translate-y-[6px] group-hover:scale-y-[0.95]"
+          (click)="toggleTheme()"
+          [ngClass]="{ 'drop-shadow-md': !isDarkMode }"
+          [title]="isDarkMode ? 'Modo claro' : 'Modo oscuro'"
+        >
+          {{ isDarkMode ? "☀️" : "🌙" }}
+        </button>
       </div>
-
-      <!-- Boton de tema -->
-      <button (click)="toggleTheme()" class="text-left text-black dark:text-white transition-colors">
-        {{isDarkMode ? ('THEME.LIGHT' | translate) : ('THEME.DARK' | translate)}}
-      </button>
     </div>
   </div>
 </header>

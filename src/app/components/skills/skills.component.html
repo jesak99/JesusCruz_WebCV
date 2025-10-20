@@ -1,50 +1,27 @@
-<div class="py-20 bg-[var(--sand-light)] dark:bg-[var(--sand-dark)] transition-colors duration-300" appAnimateOnScroll>
-  <div class="max-w-7xl mx-auto px-4">
-    <h2 class="text-3xl font-bold text-center text-[var(--terracotta-dark)] dark:text-[var(--terracotta-light)] mb-12" fadeTranslate="SKILLS.TITLE"></h2>
+<section id="skills" class="bg-black min-h-screen flex items-center justify-center px-4">
+  <div class="w-full max-w-7xl bg-black rounded-xl shadow-lg p-8 border-2 border-white pt-10 pb-10">
+    <div class="text-center">
+      <h1 class="inline-block relative z-20 font-jua mt-5 font-bold text-4xl md:text-5xl text-white 
+                bg-orange-400 px-4 py-2 rounded-lg border-2 border-black 
+                shadow-[0px_6px_0px_rgba(0,0,0,0.25)]">
+        Tecnologias &
+      </h1>
+      <h1 class="inline-block relative z-10 font-jua mt-4 font-bold text-4xl md:text-5xl text-white 
+                bg-rojo-logo px-4 py-2 rounded-lg border-2 border-black">
+        Herramientas
+      </h1>
+    </div>
+    <p class="text-gray-300 text-center max-w-2xl mx-auto m-10 text-lg">
+      Durante mi camino he priorizado el aprendizaje constante, lo que me ha llevado a explorar y dominar diversas
+      tecnologías que hoy impulsan mis proyectos
+    </p>
+    <p class="mt-6 mb-6 text-4xl text-center text-white capitalize typing-text"></p>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      <!-- Frontend -->
-      <div>
-        <h3 class="text-xl mb-4 text-center text-terracota-500 dark:text-terracota-300 font-semibold">
-          Front-end
-        </h3>
-        <div class="carousel flex gap-8 overflow-hidden" (mouseenter)="pauseCarousel('frontend')" (mouseleave)="resumeCarousel('frontend')">
-          <div class="carousel-track flex gap-8 animate-scroll" #frontendTrack>
-            <div *ngFor="let skill of frontendSkills.concat(frontendSkills)" class="flex flex-col items-center w-24">
-              <img [src]="skill.icon" alt="{{ skill.name }}" class="w-12 h-12 mb-2" loading="lazy"/>
-              <span class="mt-2 font-medium">{{ skill.name }}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Backend -->
-      <div>
-        <h3 class="text-xl mb-4 text-center text-terracota-500 dark:text-terracota-300 font-semibold">
-          Back-end
-        </h3>
-        <div class="carousel flex gap-8 overflow-hidden" (mouseenter)="pauseCarousel('backend')" (mouseleave)="resumeCarousel('backend')">
-          <div class="carousel-track flex gap-8 animate-scroll" #backendTrack>
-            <div *ngFor="let skill of backendSkills.concat(backendSkills)" class="flex flex-col items-center w-24">
-              <img [src]="skill.icon" alt="{{ skill.name }}" class="w-12 h-12 mb-2" loading="lazy"/>
-              <span class="mt-2 font-medium">{{ skill.name }}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Herramientas -->
-      <div>
-        <h3 class="text-xl mb-4 text-center text-terracota-500 dark:text-terracota-300 font-semibold" fadeTranslate="SKILLS.TOOLS"></h3>
-        <div class="carousel flex gap-8 overflow-hidden" (mouseenter)="pauseCarousel('tools')" (mouseleave)="resumeCarousel('tools')">
-          <div class="carousel-track flex gap-8 animate-scroll" #toolsTrack>
-            <div *ngFor="let skill of toolsSkills.concat(toolsSkills)" class="flex flex-col items-center w-24">
-              <img [src]="skill.icon" alt="{{ skill.name }}" class="w-12 h-12 mb-2" loading="lazy"/>
-              <span class="mt-2 font-medium">{{ skill.name }}</span>
-            </div>
-          </div>
-        </div>
+    <div class="grid grid-cols-2 lg:grid-cols-5 gap-5 max-w-6xl mx-auto">
+      <div *ngFor="let skill of displayedSkills"
+        class="skill-item flex flex-col items-center p-4 bg-transparent rounded-2xl opacity-0">
+        <img [src]="skill.icon" class="w-full h-12 mb-2" alt="{{skill.name}}" />
       </div>
     </div>
   </div>
-</div>
+</section>
